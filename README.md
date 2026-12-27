@@ -48,3 +48,13 @@ setstill --version   # setstill 2.0.0 / engine 2.0.0 bundled
 The CLI and its embedded engine share one version line, independent of the Mac
 app's App Store version. Both start at 2.x so the major matches the app's. See
 <https://setstill.com/docs/cli#version-policy>.
+
+## License
+
+The files in this repository — formulae, README, CI workflow — are MIT licensed
+(see `LICENSE`).
+
+The software those formulae install is **not**: the setstill CLI binary is
+proprietary. Free of charge to use, without an account, but not open source and
+not licensed for redistribution, modification or resale. A `brew install` gives
+you the right to run it, nothing more.

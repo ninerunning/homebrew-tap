@@ -30,6 +30,8 @@ class Setstill < Formula
   desc "Render App Store, Google Play and HarmonyOS screenshot sets headlessly"
   homepage "https://setstill.com"
   version "2.0.0"
+  # The binary is proprietary: free to use, not open source. The tap's own
+  # files are MIT; this line is about the thing being installed.
   license :cannot_represent
 
   on_macos do
