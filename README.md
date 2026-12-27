@@ -1,6 +1,6 @@
 # ninerunning/tap
 
-Homebrew formulae for [Setstill](https://setstill.com).
+Homebrew formulae for [Setstill](https://setstill.net).
 
 ```bash
 brew tap ninerunning/tap
@@ -15,8 +15,8 @@ non-official tap. Trust is recorded per machine, so it is once per user, not onc
 per install.
 
 `brew tap` is a `git clone` from github.com; the formula's payload comes from
-`https://setstill.com/dl/`. On a network where GitHub is slow, the tarball
-instructions at <https://setstill.com/docs/cli> install the same bytes — the same
+`https://setstill.net/dl/`. On a network where GitHub is slow, the tarball
+instructions at <https://setstill.net/docs/cli> install the same bytes — the same
 sha256 proves it.
 
 ## What lives here
@@ -29,7 +29,7 @@ per product — so a new product means a new file, never a new repository.
 `Formula/*.rb` (and later `Casks/*.rb`) only. Nothing else, and specifically **no
 binaries**.
 
-Binaries are served from `https://setstill.com/dl/` and pinned by sha256 inside each
+Binaries are served from `https://setstill.net/dl/` and pinned by sha256 inside each
 formula. This repository is cloned by every user who taps it, so committing a
 multi-megabyte tarball here would turn a ~30 KB clone into a slow one for everyone,
 permanently. `size-guard.yml` fails CI if a large file lands anyway.
@@ -66,7 +66,7 @@ before a release.
 
 The CLI and its embedded engine share one version line, independent of the Mac
 app's App Store version. Both start at 2.x so the major matches the app's. See
-<https://setstill.com/docs/cli#version-policy>.
+<https://setstill.net/docs/cli#version-policy>.
 
 ## License
 

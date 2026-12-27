@@ -19,7 +19,7 @@ jobs:
           while IFS= read -r f; do
             size=$(wc -c < "$f" | tr -d ' ')
             if [ "$size" -gt "$limit" ]; then
-              echo "::error file=$f::$f is $size bytes (limit $limit). Binaries belong on setstill.com/dl/, not in the tap."
+              echo "::error file=$f::$f is $size bytes (limit $limit). Binaries belong on setstill.net/dl/, not in the tap."
               status=1
             fi
           done < <(git ls-files | grep -v '^\.github/')

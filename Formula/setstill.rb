@@ -10,9 +10,12 @@
 # by every user, and a single committed tarball turns a 30 KB clone into megabytes.
 # Update `url` and the two sha256 values from dist/cli/<version>/SHA256SUMS.
 #
-# NOT INSTALLABLE YET: the URLs below 404 until setstill.com is deployed with the
-# tarballs from scripts/package-cli.sh under /dl/. sha256 is the trust anchor, not
-# the domain, so these can be moved to any host without weakening verification.
+# PUBLISHED BUT NOT YET SERVING: the tap is live (github.com/ninerunning/homebrew-tap),
+# so `brew tap` and `brew trust` work today, but the URLs below 404 until
+# setstill.net is deployed with the tarballs from scripts/package-cli.sh under /dl/.
+# sha256 is the trust anchor, not the domain, so these can be moved to any host
+# without weakening verification. Homebrew 7 also refuses to load a third-party tap
+# formula until `brew trust ninerunning/tap` has run, once per machine.
 # Everything except the deployment is final: version 2.0.0 and both sha256 values
 # come from scripts/package-cli.sh on 2026-12-26, and the archives are reproducible
 # (two consecutive runs produce byte-identical tarballs).
@@ -22,13 +25,13 @@
 # store cadence (2.2.0 today, embedding engine 2.0.x); the engine version in
 # `doctor --json` and in project.setstill is the identity that actually matters.
 #
-# Local checks (requires Homebrew):
-#     brew install --build-from-source ./Formula/setstill.rb
-#     brew audit --strict --formula ./Formula/setstill.rb
-#     brew test ./Formula/setstill.rb
+# Local checks (requires Homebrew 7; --online is what catches a dead URL):
+#     brew tap ninerunning/tap && brew trust ninerunning/tap
+#     brew audit --strict --online --formula ninerunning/tap/setstill
+#     brew install ninerunning/tap/setstill && brew test setstill
 class Setstill < Formula
   desc "Render App Store, Google Play and HarmonyOS screenshot sets headlessly"
-  homepage "https://setstill.com"
+  homepage "https://setstill.net"
   version "2.0.0"
   # The binary is proprietary: free to use, not open source. The tap's own
   # files are MIT; this line is about the thing being installed.
@@ -36,10 +39,10 @@ class Setstill < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://setstill.com/dl/setstill-#{version}-arm64-apple-darwin.tar.gz"
+      url "https://setstill.net/dl/setstill-#{version}-arm64-apple-darwin.tar.gz"
       sha256 "a863a301e7c419f98f27b1da2df88eb2f324e4300b23828bb87f8270d0e3e663"
     else
-      url "https://setstill.com/dl/setstill-#{version}-x86_64-apple-darwin.tar.gz"
+      url "https://setstill.net/dl/setstill-#{version}-x86_64-apple-darwin.tar.gz"
       sha256 "2e3a75691fa20e92c15a0f38def31f7a247d3cf71e5c24b1542e85521a0274f2"
     end
   end
