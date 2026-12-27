@@ -8,7 +8,13 @@ brew install ninerunning/tap/setstill
 
 ## What lives here
 
-`Formula/*.rb` only. Nothing else, and specifically **no binaries**.
+This is a **single tap for the whole owner**, not one tap per product: every future
+CLI goes in `Formula/`, every GUI app goes in `Casks/`, all installable as
+`brew install ninerunning/tap/<name>`. A tap is a publishing channel, a formula is
+per product — so a new product means a new file, never a new repository.
+
+`Formula/*.rb` (and later `Casks/*.rb`) only. Nothing else, and specifically **no
+binaries**.
 
 Binaries are served from `https://setstill.com/dl/` and pinned by sha256 inside each
 formula. This repository is cloned by every user who taps it, so committing a
