@@ -3,8 +3,21 @@
 Homebrew formulae for [Setstill](https://setstill.com).
 
 ```bash
+brew tap ninerunning/tap
+brew trust ninerunning/tap
 brew install ninerunning/tap/setstill
 ```
+
+The middle line is not optional. Homebrew 7 refuses to load a formula from a
+third-party tap until it is trusted, and stops with `Refusing to load formula …
+from untrusted tap`. That check belongs to Homebrew and applies to every
+non-official tap. Trust is recorded per machine, so it is once per user, not once
+per install.
+
+`brew tap` is a `git clone` from github.com; the formula's payload comes from
+`https://setstill.com/dl/`. On a network where GitHub is slow, the tarball
+instructions at <https://setstill.com/docs/cli> install the same bytes — the same
+sha256 proves it.
 
 ## What lives here
 
@@ -37,11 +50,17 @@ repo — a formula that disagrees with the binary is the hardest kind of bug to 
 ## Verifying a release
 
 ```bash
-brew audit --strict --formula ./Formula/setstill.rb
-brew install --build-from-source ./Formula/setstill.rb
+brew audit --strict --online --formula ninerunning/tap/setstill
+brew install ninerunning/tap/setstill
 brew test setstill
 setstill --version   # setstill 2.0.0 / engine 2.0.0 bundled
 ```
+
+`--build-from-source` is wrong here and was removed from this list: the formula
+ships a prebuilt archive, so there is nothing to build, and the flag only
+obscures which URL was actually fetched. `--online` matters because without it
+`audit` never checks that the URL resolves — the one failure mode that matters
+before a release.
 
 ## Versioning
 
